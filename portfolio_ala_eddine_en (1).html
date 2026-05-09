@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Ala Eddine Boukhicha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #f7f7f5;
+      --surface: #ffffff;
+      --border: rgba(0,0,0,0.08);
+      --border-md: rgba(0,0,0,0.14);
+      --text: #111;
+      --text-2: #555;
+      --text-3: #999;
+      --radius: 12px;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .hero {
+      background: #060d1a;
+      color: #fff;
+      padding: 3.5rem 2.5rem;
+    }
+    .hero-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: end;
+    }
+    .initials-ring {
+      width: 68px; height: 68px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+    }
+    .hero-role {
+      font-size: 12px;
+      color: rgba(255,255,255,0.38);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+    }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 16px;
+      margin-bottom: 1.75rem;
+    }
+    .hero-meta span {
+      font-size: 12px;
+      color: rgba(255,255,255,0.45);
+      display: flex; align-items: center; gap: 5px;
+    }
+    .dl-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(255,255,255,0.07);
+      border: 0.5px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.8);
+      padding: 9px 18px;
+      border-radius: 6px;
+      font-size: 12px; font-weight: 500;
+      text-decoration: none;
+      font-family: 'Outfit', sans-serif;
+      letter-spacing: 0.04em;
+      transition: background .15s;
+    }
+    .dl-btn:hover { background: rgba(255,255,255,0.12); }
+    .hero-stats {
+      display: flex; flex-direction: column;
+      gap: 12px; align-items: flex-end;
+    }
+    .stat-item { text-align: right; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem; font-weight: 400;
+      color: #fff; line-height: 1;
+    }
+    .stat-lbl {
+      font-size: 10px;
+      color: rgba(255,255,255,0.28);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 2px;
+    }
+    .stat-div {
+      width: 24px; height: 0.5px;
+      background: rgba(255,255,255,0.1);
+      margin-left: auto; margin-top: 12px;
+    }
+
+    nav {
+      background: #fff;
+      border-bottom: 0.5px solid var(--border);
+      padding: 0 2.5rem;
+      display: flex; gap: 0;
+      overflow-x: auto; scrollbar-width: none;
+      position: sticky; top: 0; z-index: 10;
+    }
+    nav a {
+      color: #999;
+      text-decoration: none;
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 15px 14px;
+      white-space: nowrap;
+      border-bottom: 1.5px solid transparent;
+      transition: color .15s, border-color .15s;
+    }
+    nav a:hover { color: #111; border-bottom-color: #111; }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .card-label {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .card-label::after {
+      content: '';
+      flex: 1; height: 0.5px;
+      background: var(--border);
+    }
+
+    .about-text {
+      font-size: 13.5px; line-height: 1.85;
+      color: var(--text-2); font-weight: 300;
+    }
+
+    .job {
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 0.5px solid var(--border);
+    }
+    .job:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .job-top {
+      display: flex; justify-content: space-between;
+      align-items: flex-start; gap: 8px; margin-bottom: 4px;
+    }
+    .job-title { font-size: 13.5px; font-weight: 500; }
+    .job-date { font-size: 11px; color: var(--text-3); font-weight: 300; white-space: nowrap; }
+    .job-co { font-size: 12px; color: var(--text-3); margin-bottom: 8px; font-weight: 300; }
+    .sep { display: inline-block; width: 3px; height: 3px; border-radius: 50%; background: #ccc; margin: 0 6px; vertical-align: middle; }
+    .job-list { list-style: none; }
+    .job-list li {
+      font-size: 12.5px; color: var(--text-2);
+      padding: 3px 0 3px 14px;
+      position: relative; line-height: 1.6; font-weight: 300;
+    }
+    .job-list li::before {
+      content: '—'; position: absolute; left: 0;
+      color: #ccc; font-size: 10px; top: 5px;
+    }
+
+    .skill-group { margin-bottom: 1rem; }
+    .skill-group:last-child { margin-bottom: 0; }
+    .skill-group-name {
+      font-size: 10px; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--text-3);
+      margin-bottom: 8px; font-weight: 500;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .stag {
+      background: #f7f7f5;
+      border: 0.5px solid var(--border);
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 11.5px; color: var(--text-2); font-weight: 400;
+    }
+
+    .edu-row {
+      display: flex; gap: 12px;
+      padding: 10px 0;
+      border-bottom: 0.5px solid var(--border);
+    }
+    .edu-row:last-child { border-bottom: none; }
+    .edu-year { font-size: 11px; color: var(--text-3); min-width: 56px; padding-top: 2px; font-weight: 300; }
+    .edu-title { font-size: 13px; font-weight: 500; margin-bottom: 2px; }
+    .edu-school { font-size: 12px; color: var(--text-2); font-weight: 300; }
+
+    .lang-item {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 0.5px solid var(--border);
+    }
+    .lang-item:last-child { border-bottom: none; }
+    .lang-name { font-size: 13px; font-weight: 500; }
+    .lang-right { display: flex; align-items: center; gap: 10px; }
+    .lang-lvl { font-size: 11px; color: var(--text-3); font-weight: 300; }
+    .lang-bar { width: 48px; height: 2px; background: #eee; border-radius: 2px; overflow: hidden; }
+    .lang-fill { height: 100%; background: #111; border-radius: 2px; }
+
+    .qual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .qual-item {
+      font-size: 12px; color: var(--text-2);
+      padding: 8px 10px;
+      background: #f7f7f5;
+      border-radius: 6px; font-weight: 300;
+    }
+
+    .contact-row {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 0.5px solid var(--border);
+      font-size: 12.5px;
+    }
+    .contact-row:last-child { border-bottom: none; }
+    .contact-key { color: var(--text-3); font-weight: 300; }
+    .contact-val { color: var(--text); font-weight: 400; }
+
+    footer {
+      border-top: 0.5px solid var(--border);
+      padding: 1.25rem 2.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11px; color: var(--text-3); font-weight: 300;
+    }
+
+    @media (max-width: 640px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-stats { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 16px; }
+      .stat-div { display: none; }
+      .wrap { grid-template-columns: 1fr; }
+      nav { padding: 0 1rem; }
+    }
+
+    @media print {
+      nav { display: none; }
+      .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="initials-ring">AB</div>
+      <h1>Ala Eddine<br>Boukhicha</h1>
+      <p class="hero-role">IT Manager</p>
+      <div class="hero-meta">
+        <span>&#128205; Soliman, Nabeul — Tunisia</span>
+        <span>&#9993; alaboukhicha2@gmail.com</span>
+        <span>&#9990; +216 28 357 935</span>
+      </div>
+      <a href="CV IT RESPONSABLE.pdf" class="dl-btn" download>&#8595; Download Resume</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">3+</div>
+        <div class="stat-lbl">Years exp.</div>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat-item">
+        <div class="stat-num">12</div>
+        <div class="stat-lbl">Skills</div>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat-item">
+        <div class="stat-num">3</div>
+        <div class="stat-lbl">Languages</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#experience">Experience</a>
+  <a href="#skills">Skills</a>
+  <a href="#education">Education</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<div class="wrap">
+
+  <div>
+    <div class="card" id="about">
+      <div class="card-label">Profile</div>
+      <p class="about-text">IT Manager with solid experience in workstation management, Active Directory, and Microsoft 365. Evolved from hands-on support to IT project management and security-focused operations, with a pragmatic approach to improving user productivity and strengthening information systems security.</p>
+    </div>
+
+    <div class="card" id="experience">
+      <div class="card-label">Experience</div>
+
+      <div class="job">
+        <div class="job-top">
+          <span class="job-title">IT Support Manager</span>
+          <span class="job-date">Nov. 2022 — Present</span>
+        </div>
+        <div class="job-co">Groupe MMI<span class="sep"></span>Grombalia</div>
+        <ul class="job-list">
+          <li>Planning and managing IT infrastructure projects</li>
+          <li>Active Directory administration and maintenance</li>
+          <li>Microsoft 365 environment management</li>
+          <li>On-site server maintenance</li>
+          <li>Implementation of IT security measures</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-top">
+          <span class="job-title">Systems & Security Administrator</span>
+          <span class="job-date">May — Nov. 2022</span>
+        </div>
+        <div class="job-co">Groupe VITAL<span class="sep"></span>Ben Arous</div>
+        <ul class="job-list">
+          <li>Training staff on cybersecurity best practices</li>
+          <li>Technical support and hardware repair</li>
+          <li>Software, hardware, and network performance improvements</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-top">
+          <span class="job-title">Computer Science Teacher</span>
+          <span class="job-date">Nov. 2020 — Nov. 2021</span>
+        </div>
+        <div class="job-co">Private High School Ettaoufik<span class="sep"></span>Grombalia</div>
+      </div>
+    </div>
+
+    <div class="card" id="education">
+      <div class="card-label">Education</div>
+      <div class="edu-row">
+        <div class="edu-year">2024 —</div>
+        <div>
+          <div class="edu-title">Computer Engineering Program</div>
+          <div class="edu-school">ESPITA Private Higher School of Engineering · Sousse</div>
+        </div>
+      </div>
+      <div class="edu-row">
+        <div class="edu-year">2016 — 2020</div>
+        <div>
+          <div class="edu-title">Applied Bachelor's in Information Technology</div>
+          <div class="edu-school">Higher Institute of Technological Studies · Nabeul</div>
+        </div>
+      </div>
+      <div class="edu-row">
+        <div class="edu-year">2016</div>
+        <div>
+          <div class="edu-title">High School Diploma — Computer Science</div>
+          <div class="edu-school">Lycée Route de Plage · Soliman</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card" id="skills">
+      <div class="card-label">Skills</div>
+      <div class="skill-group">
+        <div class="skill-group-name">Systems & infra</div>
+        <div class="skill-tags">
+          <span class="stag">Active Directory</span>
+          <span class="stag">Windows Server</span>
+          <span class="stag">Linux</span>
+          <span class="stag">Hyper-V</span>
+        </div>
+      </div>
+      <div class="skill-group" style="margin-top:1rem">
+        <div class="skill-group-name">Cloud & productivity</div>
+        <div class="skill-tags">
+          <span class="stag">Microsoft 365</span>
+          <span class="stag">Azure DevOps</span>
+          <span class="stag">Veeam Backup</span>
+        </div>
+      </div>
+      <div class="skill-group" style="margin-top:1rem">
+        <div class="skill-group-name">Network & security</div>
+        <div class="skill-tags">
+          <span class="stag">LAN / WAN / VPN</span>
+          <span class="stag">Firewall</span>
+          <span class="stag">Antivirus</span>
+        </div>
+      </div>
+      <div class="skill-group" style="margin-top:1rem">
+        <div class="skill-group-name">Dev & data</div>
+        <div class="skill-tags">
+          <span class="stag">GitLab CI</span>
+          <span class="stag">SQL / OracleDB</span>
+          <span class="stag">SAGE X3</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Languages</div>
+      <div class="lang-item">
+        <span class="lang-name">Arabic</span>
+        <div class="lang-right">
+          <span class="lang-lvl">Native</span>
+          <div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div>
+        </div>
+      </div>
+      <div class="lang-item">
+        <span class="lang-name">French</span>
+        <div class="lang-right">
+          <span class="lang-lvl">Advanced</span>
+          <div class="lang-bar"><div class="lang-fill" style="width:82%"></div></div>
+        </div>
+      </div>
+      <div class="lang-item">
+        <span class="lang-name">English</span>
+        <div class="lang-right">
+          <span class="lang-lvl">Advanced</span>
+          <div class="lang-bar"><div class="lang-fill" style="width:80%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Soft skills</div>
+      <div class="qual-grid">
+        <div class="qual-item">Team player</div>
+        <div class="qual-item">Reliable & professional</div>
+        <div class="qual-item">Time management</div>
+        <div class="qual-item">Fast learner</div>
+        <div class="qual-item">Self-motivated</div>
+      </div>
+    </div>
+
+    <div class="card" id="contact">
+      <div class="card-label">Contact</div>
+      <div class="contact-row">
+        <span class="contact-key">Email</span>
+        <span class="contact-val" style="font-size:11.5px">alaboukhicha2@gmail.com</span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-key">Phone</span>
+        <span class="contact-val">+216 28 357 935</span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-key">Location</span>
+        <span class="contact-val">Soliman, Nabeul</span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-key">Driving license</span>
+        <span class="contact-val">Category B</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <span>© 2026 Ala Eddine Boukhicha</span>
+  <span>Personal portfolio</span>
+</footer>
+
+</body>
+</html>
